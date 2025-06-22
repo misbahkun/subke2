@@ -1,0 +1,62 @@
+const CACHE_NAME = 'ceritaku-static-v1';
+import { precacheAndRoute } from 'workbox-precaching';
+precacheAndRoute(self.__WB_MANIFEST || []);
+
+// 💬 Menangani Push Event dari Dicoding
+self.addEventListener('push', (event) => {
+  console.log('📨 Push event diterima');
+
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    console.error('❌ Error parsing push data:', e);
+  }
+
+  const title = data.title || 'Notifikasi Baru';
+  const options = {
+    body: data.options?.body || 'Ada pembaruan di aplikasi CeritaKu.',
+    icon: '/screenshot-mobile-192x192.png',
+    badge: '/screenshot-mobile-192x192.png',
+    data: {
+      url: data.url || '/#/stories'
+    }
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(title, options)
+  );
+});
+
+// Menangani pesan dari client
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'NEW_STORY_PUSH') {
+    const { title, body, url } = event.data.data;
+
+    const options = {
+      body,
+      icon: '/screenshot-mobile-512x512.png',
+      badge: '/screenshot-mobile-512x512.png',
+      data: { url }
+    };
+
+    self.registration.showNotification(title, options);
+  }
+});
+
+// 🚀 Klik notifikasi: buka aplikasi
+self.addEventListener('notificationclick', (event) => {
+  console.log('🔔 Notification diklik');
+  event.notification.close();
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window' }).then((clientList) => {
+      const focused = clientList.find(client => client.url.includes('/#/stories') && 'focus' in client);
+      if (focused) return focused.focus();
+      if (clients.openWindow) {
+        return clients.openWindow(event.notification.data.url || '/');
+      }
+    })
+  );
+  
+});

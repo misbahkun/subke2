@@ -1,0 +1,22 @@
+{
+  "name": "spa-story-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "cross-env NODE_ENV=production webpack serve --mode production",
+    "build": "cross-env NODE_ENV=production webpack --mode production"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^11",
+    "cross-env": "^7.0.3",
+    "css-loader": "^6",
+    "html-webpack-plugin": "^5",
+    "style-loader": "^3",
+    "webpack": "^5",
+    "webpack-cli": "^5",
+    "webpack-dev-server": "^4",
+    "workbox-webpack-plugin": "^7.3.0"
+  },
+  "dependencies": {
+    "idb": "^8.0.3"
+  }
+}

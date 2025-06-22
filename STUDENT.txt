@@ -1,0 +1,4 @@
+https://6857c20bba98231313b12906--harmonious-valkyrie-302d3c.netlify.app/
+
+## Catatan 
+Jika offline cache dari API akan munncul di cerita Offline bukan di Story
