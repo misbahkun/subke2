@@ -1,4 +1,3 @@
-// View login
 export function loginView({ onSubmit }) {
   const section = document.createElement('section');
   section.innerHTML = `

@@ -1,13 +1,13 @@
 import { storyPresenter } from './presenter/storyPresenter.js';
 import { addStoryPresenter } from './presenter/addStoryPresenter.js';
 import { loginPresenter } from './presenter/loginPresenter.js';
-import { showRegister } from './presenter/registerPresenter.js';
+import { registerPresenter } from './presenter/registerPresenter.js';
 import * as model from './model/storyModel.js';
 import { storyListView } from './view/storyListView.js';
 import { addStoryView } from './view/addStoryView.js';
 import { loginView } from './view/loginView.js';
 import { registerView } from './view/registerView.js';
-import { showOfflineStories } from './presenter/offlinePresenter.js';
+import { offlinePresenter } from './presenter/offlinePresenter.js';
 
 const routes = {
   '/stories': (main) => storyPresenter(main, {
@@ -22,7 +22,7 @@ const routes = {
     login: model.login,
     loginView
   }),
-  '/register': (main) => showRegister(main, {
+  '/register': (main) => registerPresenter(main, {
     register: model.register,
     registerView
   }),
@@ -35,7 +35,7 @@ const routes = {
       </div>
     `;
   },
-  '/saved': (main) => showOfflineStories(main)
+  '/saved': (main) => offlinePresenter(main)
 };
 
 export function initRouter() {

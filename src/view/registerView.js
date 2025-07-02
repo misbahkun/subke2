@@ -1,4 +1,3 @@
-// View register
 export function registerView({ onSubmit }) {
   const section = document.createElement('section');
   section.innerHTML = `

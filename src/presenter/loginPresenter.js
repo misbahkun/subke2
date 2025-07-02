@@ -12,15 +12,12 @@ export function loginPresenter(main, { login, loginView }) {
           throw new Error('Format email tidak valid');
         }
 
-        const token = await login(data);
-        if (!token) throw new Error('Login gagal: token tidak ditemukan');
-
-        localStorage.setItem('dicoding_token', token);
+        await login(data);
 
         try {
           await subscribeToPushNotification();
         } catch (pushError) {
-          console.warn('Push notification gagal, tapi login tetap berhasil:', pushError);
+          console.warn('Push notification gagal', pushError);
         }
 
         alert('Login berhasil!');

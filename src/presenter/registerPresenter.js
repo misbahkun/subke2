@@ -1,6 +1,4 @@
-// Presenter untuk register
-
-export function showRegister(main, { register, registerView }) {
+export function registerPresenter(main, { register, registerView }) {
   main.innerHTML = '';
   main.appendChild(registerView({
     onSubmit: async (data) => {
