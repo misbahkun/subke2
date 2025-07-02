@@ -1,19 +1,18 @@
-const API_URL = 'https://story-api.dicoding.dev/v1/stories';
-const LOGIN_URL = 'https://story-api.dicoding.dev/v1/login';
-const REGISTER_URL = 'https://story-api.dicoding.dev/v1/register';
+import CONFIG from "../config";
 
 function getToken() {
-  return localStorage.getItem('dicoding_token') || ''; // ✅ Standar key
+  return localStorage.getItem('dicoding_token') || '';
 }
 
 export async function getStories() {
-  const res = await fetch(API_URL, {
+  const response = await fetch(`${CONFIG.BASE_URL}/stories`, {
+    method: 'GET',
     headers: {
       'Authorization': `Bearer ${getToken()}`
     }
   });
-  if (!res.ok) throw new Error('Gagal fetch');
-  const data = await res.json();
+  if (!response.ok) throw new Error('Gagal fetch');
+  const data = await response.json();
   return data.listStory;
 }
 
@@ -23,65 +22,62 @@ export async function addStory({ description, photo, lat, lon }) {
   formData.append('photo', photo);
   formData.append('lat', lat);
   formData.append('lon', lon);
-  
-  const res = await fetch(API_URL, {
+
+  const response = await fetch(`${CONFIG.BASE_URL}/stories`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${getToken()}`
     },
     body: formData,
   });
-  
-  if (!res.ok) throw new Error('Gagal tambah cerita');
-  return res.json();
+
+  if (!response.ok) throw new Error('Gagal tambah cerita');
+  return response.json();
 }
 
 export async function login({ email, password }) {
-  const res = await fetch(LOGIN_URL, {
+  const response = await fetch(`${CONFIG.BASE_URL}/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
   });
 
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || 'Login gagal');
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Login gagal');
 
-  // ✅ Simpan token dengan key yang sama di seluruh project
   const token = data.loginResult.token;
-  localStorage.setItem('dicoding_token', token); // ✅ GANTI ini
+  localStorage.setItem('dicoding_token', token);
   return token;
 }
 
 export async function register({ name, email, password }) {
-  const res = await fetch(REGISTER_URL, {
+  const response = await fetch(`${CONFIG.BASE_URL}/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password })
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || 'Registrasi gagal');
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Registrasi gagal');
   return data;
 }
 
-export async function deleteStory(id) {
-  const res = await fetch(`${API_URL}/${id}`, {
-    method: 'DELETE',
+export async function subscribeNotification({ endpoint, keys: { p256dh, auth } }) {
+  const token = localStorage.getItem('dicoding_token');
+  if (!token) throw new Error('Token tidak ditemukan');
+
+  const response = await fetch(`${CONFIG.BASE_URL}/notifications/subscribe`, {
+    method: 'POST',
     headers: {
-      'Authorization': `Bearer ${getToken()}`
-    }
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify({ endpoint, keys: { p256dh, auth } })
   });
-  if (!res.ok) throw new Error('Gagal menghapus cerita');
-  return res.json();
-}
 
-export async function archiveStory(id) {
-  const archived = JSON.parse(localStorage.getItem('archivedStories') || '[]');
-  if (!archived.includes(id)) {
-    archived.push(id);
-    localStorage.setItem('archivedStories', JSON.stringify(archived));
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(`Gagal subscribe: ${response.status} - ${error.message}`);
   }
-}
 
-export function getArchivedStories() {
-  return JSON.parse(localStorage.getItem('archivedStories') || '[]');
+  return response.json();
 }

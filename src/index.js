@@ -1,7 +1,8 @@
-// Entry point untuk SPA berbagi cerita
-import '../style.css';
+import './style.css';
 import { initRouter } from './router.js';
+import { registerServiceWorker } from './utils/helpers.js';
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  await registerServiceWorker();
   initRouter();
 });

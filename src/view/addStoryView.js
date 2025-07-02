@@ -1,4 +1,3 @@
-// View form tambah cerita dengan kamera dan peta
 export function addStoryView({ onSubmit }) {
   const section = document.createElement('section');
   section.innerHTML = `
@@ -28,14 +27,14 @@ export function addStoryView({ onSubmit }) {
   </main>
 `;
 
-const skipLink = section.querySelector('.skip-link');
-if (skipLink) {
-  skipLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    skipLink.blur();
-    window.location.hash = '#/stories'; // Pindah ke halaman list cerita
-  });
-}
+  const skipLink = section.querySelector('.skip-link');
+  if (skipLink) {
+    skipLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      skipLink.blur();
+      window.location.hash = '#/stories'; // Pindah ke halaman list cerita
+    });
+  }
 
 
   setTimeout(() => setupMap(section), 0);
@@ -127,10 +126,7 @@ if (skipLink) {
     onSubmit({ description, photo, lat, lon });
   };
 
-  return {
-    element: section,
-    cleanup: stopCamera
-  };
+  return section;
 }
 
 function setupMap(section) {
@@ -164,6 +160,6 @@ function setupMap(section) {
 
     mainContent.focus(); // Fokus ke konten utama
     mainContent.scrollIntoView(); // Halaman scroll ke konten utama
-});
+  });
 
 }

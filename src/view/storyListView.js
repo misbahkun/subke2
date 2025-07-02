@@ -1,6 +1,4 @@
-import { StoryIDB } from '../utils/indexedDB.js'; // Pastikan path benar
-
-export function storyListView(stories, { onArchive, onSave } = {}) {
+export function storyListView(stories, { onDelete, onSave } = {}) {
   const section = document.createElement('section');
   section.className = 'story-list';
   section.setAttribute('aria-label', 'Daftar Cerita');
@@ -20,7 +18,7 @@ export function storyListView(stories, { onArchive, onSave } = {}) {
       <div><i class="fa-solid fa-map-marker-alt"></i> Lokasi:</div>
       <div class="story-map" id="${mapId}" style="height:220px;"></div>
       <div class="story-actions">
-        <button class="archive-btn" aria-label="Arsipkan cerita">🗑 Hapus</button>
+        <button class="delete-btn" aria-label="Hapus cerita">🗑 Hapus</button>
         <button class="favorite-btn" aria-label="Simpan offline">❤ Simpan</button>
       </div>
     `;
@@ -30,11 +28,11 @@ export function storyListView(stories, { onArchive, onSave } = {}) {
     // Tampilkan peta
     setTimeout(() => renderMap(mapId, story.lat, story.lon, story.name, story.description), 0);
 
-    // Tombol arsip
-    const archiveBtn = card.querySelector('.archive-btn');
-    archiveBtn.onclick = () => {
-      if (onArchive && confirm('Hapus cerita ini?')) {
-        onArchive(story.id);
+    // Tombol hapus
+    const deleteBtn = card.querySelector('.delete-btn');
+    deleteBtn.onclick = async () => {
+      if (onDelete && confirm('Hapus cerita ini?')) {
+        await onDelete(story.id)
       }
     };
 
@@ -42,24 +40,7 @@ export function storyListView(stories, { onArchive, onSave } = {}) {
     const favoriteBtn = card.querySelector('.favorite-btn');
     favoriteBtn.onclick = async () => {
       try {
-        if (onSave) {
-          await onSave(story); // Gunakan handler dari luar jika tersedia
-        } else {
-          await StoryIDB.putStory(story); // fallback default
-        }
-
-        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-          navigator.serviceWorker.controller.postMessage({
-            type: 'NEW_STORY_PUSH',
-            data: {
-              title: 'Cerita difavoritkan!',
-              body: `Cerita oleh ${story.name} telah disimpan ke offline.`,
-              url: '/#/saved'
-            }
-          });
-        }
-
-        alert('Cerita berhasil disimpan untuk offline!');
+        await onSave(story);
       } catch (err) {
         console.error('Gagal menyimpan ke offline:', err);
         alert('Gagal menyimpan cerita.');

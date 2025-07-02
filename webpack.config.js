@@ -1,8 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
-const WorkboxWebpackPlugin = require('workbox-webpack-plugin');
-const webpack = require('webpack');
+const { InjectManifest } = require('workbox-webpack-plugin');
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -41,11 +40,6 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         {
-          from: 'manifest.json',
-          to: 'manifest.json',
-          noErrorOnMissing: true,
-        },
-        {
           from: 'public', // salin semua isi folder public
           to: '.',        // ke root output (dist/)
           noErrorOnMissing: true,
@@ -69,35 +63,24 @@ module.exports = {
 
     ...(isProduction
       ? [
-          new WorkboxWebpackPlugin.InjectManifest({
-            swSrc: './src/service-worker.js',
-            swDest: 'service-worker.js',
-            maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-            include: [/\.html$/, /\.js$/, /\.css$/, /\.png$/, /\.jpe?g$/, /\.gif$/, /\.svg$/],
-            exclude: [/\.map$/, /asset-manifest\.json$/],
-          }),
-        ]
+        new InjectManifest({
+          swSrc: './public/service-worker.js',
+          swDest: 'service-worker.js',
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          include: [/\.html$/, /\.js$/, /\.css$/, /\.png$/, /\.jpe?g$/, /\.gif$/, /\.svg$/],
+          exclude: [/\.map$/, /asset-manifest\.json$/],
+        }),
+      ]
       : []),
   ],
   devServer: {
-    static: {
-      directory: path.join(__dirname, 'dist'),
-    },
-    open: true,
-    port: 3005,
-    historyApiFallback: false,
-    headers: {
-      'Service-Worker-Allowed': '/',
-      'Access-Control-Allow-Origin': '*',
-    },
-    setupMiddlewares: (middlewares, devServer) => {
-      devServer.app.get('/service-worker.js', (req, res) => {
-        res.setHeader('Content-Type', 'application/javascript');
-        res.setHeader('Service-Worker-Allowed', '/');
-        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-        res.sendFile(path.join(__dirname, 'dist', 'service-worker.js'));
-      });
-      return middlewares;
+    static: path.resolve(__dirname, 'dist'),
+    port: 9000,
+    client: {
+      overlay: {
+        errors: true,
+        warnings: true,
+      },
     },
   },
   devtool: 'source-map',

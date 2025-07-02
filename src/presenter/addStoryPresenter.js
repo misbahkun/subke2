@@ -1,5 +1,6 @@
-export function showAddStory(main, { addStory, addStoryView }) {
-  const { element, cleanup } = addStoryView({
+export function addStoryPresenter(main, { addStory, addStoryView }) {
+  main.innerHTML = '';
+  main.appendChild(addStoryView({
     onSubmit: async (data) => {
       try {
         await addStory(data);
@@ -23,9 +24,5 @@ export function showAddStory(main, { addStory, addStoryView }) {
         alert(err.message);
       }
     }
-  });
-
-  main.innerHTML = '';
-  main.appendChild(element);
-  window.__currentCleanup = cleanup;
+  }));
 }
