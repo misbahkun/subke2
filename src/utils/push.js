@@ -2,17 +2,17 @@ import CONFIG from '../config';
 import { subscribeNotification } from '../model/storyModel';
 import { urlBase64ToUint8Array } from './helpers';
 
-export function isNotificationAvailable() {
+function isNotificationAvailable() {
   return 'Notification' in window;
 }
 
-export function isNotificationGranted() {
+function isNotificationGranted() {
   console.log('Izin notifikasi sudah diberikan.');
   return Notification.permission === 'granted';
 }
 
 
-export async function requestNotificationPermission() {
+async function requestNotificationPermission() {
   if (!isNotificationAvailable()) {
     console.error('Notification API unsupported.');
     return false;
