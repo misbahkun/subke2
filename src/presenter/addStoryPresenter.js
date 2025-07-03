@@ -6,7 +6,6 @@ export function addStoryPresenter(main, { addStory, addStoryView }) {
         await addStory(data);
         alert('Cerita berhasil ditambahkan!');
 
-        // 🔔 Kirim push manual ke service worker
         if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
           const registration = await navigator.serviceWorker.ready;
           registration.active.postMessage({
