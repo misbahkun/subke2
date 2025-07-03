@@ -31,8 +31,13 @@ export function storyListView(stories, { onDelete, onSave } = {}) {
     // Tombol hapus
     const deleteBtn = card.querySelector('.delete-btn');
     deleteBtn.onclick = async () => {
-      if (onDelete && confirm('Hapus cerita ini?')) {
-        await onDelete(story.id)
+      if (confirm('Hapus cerita ini?')) {
+        try {
+          await onDelete(story.id)
+        } catch (error) {
+          console.error("Gagal menghapus cerita dari offline", error)
+          alert("Gagal menghapus cerita dari offline")
+        }
       }
     };
 
@@ -41,9 +46,9 @@ export function storyListView(stories, { onDelete, onSave } = {}) {
     favoriteBtn.onclick = async () => {
       try {
         await onSave(story);
-      } catch (err) {
-        console.error('Gagal menyimpan ke offline:', err);
-        alert('Gagal menyimpan cerita.');
+      } catch (error) {
+        console.error('Gagal menyimpan ke offline:', error);
+        alert('Gagal menyimpan cerita ke offline.');
       }
     };
   });

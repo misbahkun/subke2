@@ -16,12 +16,10 @@ export async function storyPresenter(main, { getStories, storyListView }) {
     main.appendChild(storyListView(stories, {
       onDelete: async (id) => {
         await StoryIDB.deleteStory(id);
-        alert('Cerita dihapus dari offline!');
         await sendPushNotification({ message: "Cerita Anda berhasil dihapus." })
       },
       onSave: async (story) => {
         await StoryIDB.putStory(story);
-        alert('Cerita disimpan untuk offline!');
         await sendPushNotification({ message: "Cerita Anda berhasil disimpan." })
       }
     }));
