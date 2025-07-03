@@ -15,12 +15,22 @@ export async function storyPresenter(main, { getStories, storyListView }) {
     main.innerHTML = '';
     main.appendChild(storyListView(stories, {
       onDelete: async (id) => {
-        await StoryIDB.deleteStory(id);
-        await sendPushNotification({ message: "Cerita Anda berhasil dihapus." })
+        try {
+          await StoryIDB.deleteStory(id);
+          await sendPushNotification({ message: "Cerita Anda berhasil dihapus." })
+        } catch (error) {
+          console.error("Gagal menghapus cerita dari offline", error)
+          await sendPushNotification({ message: `${error.message}` })
+        }
       },
       onSave: async (story) => {
-        await StoryIDB.putStory(story);
-        await sendPushNotification({ message: "Cerita Anda berhasil disimpan." })
+        try {
+          await StoryIDB.putStory(story);
+          await sendPushNotification({ message: "Cerita Anda berhasil disimpan." });
+        } catch (error) {
+          console.error("Gagal menyimpan cerita ke offline", error);
+          await sendPushNotification({ message: `${error.message}` });
+        }
       }
     }));
   } catch (error) {
