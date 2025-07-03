@@ -13,9 +13,5 @@ Aplikasi web Single-Page Application (SPA) untuk berbagi cerita, menampilkan daf
 ## Instalasi & Menjalankan
 1. Pastikan Node.js terinstal
 2. Jalankan `npm install` untuk menginstal dependensi
-3. Buka `index.html` di browser
-
-## Catatan
-- Jika menggunakan API key map service, simpan di STUDENT.txt
-- Dokumentasi Story API: [sertakan link sesuai instruksi dosen]
-
+3. Jalankan `npm run build` untuk build project
+4. Jalankan `npm run start` untuk menjalankan website mode production

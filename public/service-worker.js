@@ -14,7 +14,7 @@ self.addEventListener('push', (event) => {
 
   const title = data.title || 'Notifikasi Baru';
   const options = {
-    body: data.options?.body || 'Ada pembaruan di aplikasi CeritaKu.',
+    body: data.options?.body || 'Ada pembaruan di aplikasi Cerita.',
     icon: '/icon-192x192.png',
     badge: '/icon-192x192.png',
     data: {
