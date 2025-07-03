@@ -1,7 +1,7 @@
 {
-  "name": "CeritaKu",
-  "short_name": "CeritaKu",
-  "description": "Aplikasi berbagi cerita dengan offline mode dan notifikasi push.",
+  "name": "Cerita",
+  "short_name": "Cerita",
+  "description": "Aplikasi berbagi cerita.",
   "start_url": "/#/stories",
   "scope": "/",
   "display": "standalone",
@@ -9,14 +9,19 @@
   "theme_color": "#004d2c",
   "icons": [
     {
-      "src": "/icon-192x192.jpg",
+      "src": "/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/jpg"
+      "type": "image/png"
     },
     {
-      "src": "/icon-512x512.jpg",
+      "src": "/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/jpg"
+      "type": "image/png"
     }
   ]
 }

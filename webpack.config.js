@@ -36,7 +36,6 @@ module.exports = {
       },
     }),
 
-    // ✅ Tambahan penting: salin folder public ke dist
     new CopyPlugin({
       patterns: [
         {
@@ -66,9 +65,10 @@ module.exports = {
         new InjectManifest({
           swSrc: './public/service-worker.js',
           swDest: 'service-worker.js',
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          include: [/\.html$/, /\.js$/, /\.css$/, /\.png$/, /\.jpe?g$/, /\.gif$/, /\.svg$/],
-          exclude: [/\.map$/, /asset-manifest\.json$/],
+          exclude: [
+            /\.map$/,
+            /manifest\.json$/,
+          ],
         }),
       ]
       : []),
