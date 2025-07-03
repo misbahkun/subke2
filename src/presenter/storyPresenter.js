@@ -1,3 +1,4 @@
+import { sendPushNotification } from '../utils/helpers.js';
 import { StoryIDB } from '../utils/indexedDB.js';
 
 export async function storyPresenter(main, { getStories, storyListView }) {
@@ -16,11 +17,12 @@ export async function storyPresenter(main, { getStories, storyListView }) {
       onDelete: async (id) => {
         await StoryIDB.deleteStory(id);
         alert('Cerita dihapus dari offline!');
-
+        await sendPushNotification({ message: "Cerita Anda berhasil dihapus." })
       },
       onSave: async (story) => {
         await StoryIDB.putStory(story);
         alert('Cerita disimpan untuk offline!');
+        await sendPushNotification({ message: "Cerita Anda berhasil disimpan." })
       }
     }));
   } catch (error) {

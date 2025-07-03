@@ -30,3 +30,20 @@ export async function registerServiceWorker() {
     console.log('SW: Gagal memasang: ', error);
   }
 }
+
+export async function sendPushNotification({ message }) {
+  if (!isServiceWorkerAvailable()) {
+    console.log('SW: API tidak didukung');
+    return;
+  }
+
+  const registration = await navigator.serviceWorker.ready;
+  registration.active.postMessage({
+    type: 'MESSAGE',
+    data: {
+      title: 'Cerita',
+      body: message || "Cerita anda berhasil ditambahkan!",
+      url: '/#/stories'
+    }
+  });
+}
