@@ -1,14 +1,13 @@
 import CONFIG from "../config";
 
-function getToken() {
-  return localStorage.getItem('dicoding_token') || '';
-}
-
 export async function getStories() {
+  const token = localStorage.getItem('dicoding_token');
+  if (!token) throw new Error('Token tidak ditemukan');
+
   const response = await fetch(`${CONFIG.BASE_URL}/stories`, {
     method: 'GET',
     headers: {
-      'Authorization': `Bearer ${getToken()}`
+      'Authorization': `Bearer ${token}`
     }
   });
   if (!response.ok) throw new Error('Gagal fetch');
@@ -17,6 +16,9 @@ export async function getStories() {
 }
 
 export async function addStory({ description, photo, lat, lon }) {
+  const token = localStorage.getItem('dicoding_token');
+  if (!token) throw new Error('Token tidak ditemukan');
+
   const formData = new FormData();
   formData.append('description', description);
   formData.append('photo', photo);
@@ -26,7 +28,7 @@ export async function addStory({ description, photo, lat, lon }) {
   const response = await fetch(`${CONFIG.BASE_URL}/stories`, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${getToken()}`
+      'Authorization': `Bearer ${token}`
     },
     body: formData,
   });
