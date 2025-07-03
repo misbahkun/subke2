@@ -15,8 +15,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'Notifikasi Baru';
   const options = {
     body: data.options?.body || 'Ada pembaruan di aplikasi CeritaKu.',
-    icon: '/screenshot-mobile-192x192.png',
-    badge: '/screenshot-mobile-192x192.png',
+    icon: '/icon-192x192.png',
+    badge: '/icon-192x192.png',
     data: {
       url: data.url || '/#/stories'
     }
@@ -29,13 +29,13 @@ self.addEventListener('push', (event) => {
 
 // Menangani pesan dari client
 self.addEventListener('message', (event) => {
-  if (event.data?.type === 'NEW_STORY_PUSH') {
+  if (event.data?.type === 'MESSAGE') {
     const { title, body, url } = event.data.data;
 
     const options = {
       body,
-      icon: '/screenshot-mobile-512x512.png',
-      badge: '/screenshot-mobile-512x512.png',
+      icon: '/icon-512x512.png',
+      badge: '/icon-512x512.png',
       data: { url }
     };
 
@@ -43,7 +43,6 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// 🚀 Klik notifikasi: buka aplikasi
 self.addEventListener('notificationclick', (event) => {
   console.log('🔔 Notification diklik');
   event.notification.close();

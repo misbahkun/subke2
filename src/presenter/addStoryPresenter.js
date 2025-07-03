@@ -9,9 +9,9 @@ export function addStoryPresenter(main, { addStory, addStoryView }) {
         if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
           const registration = await navigator.serviceWorker.ready;
           registration.active.postMessage({
-            type: 'NEW_STORY_PUSH',
+            type: 'MESSAGE',
             data: {
-              title: '🎉 Cerita Baru!',
+              title: 'Cerita',
               body: 'Cerita Anda berhasil ditambahkan.',
               url: '/#/stories'
             }
